@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog aria-label="Prohlížeč fotografií">
+  <button class="round close" aria-label="Zavřít galerii" autofocus><Icon name="close" /></button>
+  <figure>
+    <div class="enlarged"></div>
+    <figcaption aria-live="polite"></figcaption>
+  </figure>
+  <button class="round previous" aria-label="Předchozí fotografie"><Icon name="prev" /></button>
+  <button class="round next" aria-label="Další fotografie"><Icon name="next" /></button>
+</dialog>
+<script src="../scripts/gallery.ts"></script>

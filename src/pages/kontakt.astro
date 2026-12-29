@@ -1,0 +1,40 @@
+---
+import Layout from '../components/Layout.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import { contact, phoneLink, services, inquiry, photos } from '../content';
+const questions = [
+  ['Co když ještě nevím, kterou službu potřebuji?', 'Popište mi, co chcete na výsledku vidět a komu ho ukážete. Společně vybereme, zda postačí pár fotografií, nebo vám víc pomůže video či mapa.'],
+  ['Kolik bude zakázka stát?', 'Cenu domlouvám předem podle místa, počtu záběrů a následného zpracování. Pro první odhad mi pomůže poloha v mapě a představa o tom, co máte dostat.'],
+  ['Přijedete i mimo Letovice?', 'Ano. Napište mi obec nebo pošlete odkaz na místo. S cestou budu počítat při domluvě ceny a termínu.'],
+  ['Co když nám nevyjde počasí?', 'Před letem sleduji předpověď. Když let nebude možný, probereme náhradní termín. U jednorázových akcí se na této možnosti domluvíme předem.'],
+  ['Kdy dostanu hotové záběry?', 'Termín si potvrdíme podle rozsahu zakázky. Výběr několika snímků zabere méně času než střih videa nebo sestavení 3D modelu.'],
+];
+---
+<Layout title="Kontakt a nezávazná poptávka | Letodron Letovice" image={photos.church}
+  description="Zavolejte Milanu Hejlovi na +420 724 093 456 nebo napište na milan@letodron.cz. Domluvte si místo, termín a cenu leteckých záběrů.">
+  <section class="wrap feature reach">
+    <div>
+      <div class="eyebrow">Letovice a okolí</div>
+      <h1>Kontakt a poptávka</h1>
+      <p class="lead">Potřebujete prohlédnout střechu, natočit akci nebo zmapovat pozemek? Zavolejte mi nebo napište. První domluva je nezávazná.</p>
+      <p class="copy">Uveďte prosím místo, přibližný termín a k čemu chcete záběry využít. Pokud máte po ruce odkaz na mapu nebo fotografii ze země, přiložte je k e-mailu.</p>
+    </div>
+    <address class="business details">
+      <strong>{contact.name}</strong>
+      <span>Letodron · IČO {contact.ico}</span>
+      <a href={phoneLink}><Icon name="phone" size={23} />{contact.phone}</a>
+      <a href={'mailto:' + contact.email}><Icon name="mail" size={23} />{contact.email}</a>
+      <div class="business-links"><a href="/">letodron.cz</a><a href={contact.youtube}>YouTube <Icon name="upRight" size={16}/></a></div>
+    </address>
+  </section>
+  <section class="mist">
+    <div class="wrap block">
+      <div class="eyebrow">Napsat e-mail</div>
+      <h2>Co vás zajímá?</h2>
+      <p class="copy">Vyberte službu a otevře se vám zpráva s předvyplněným předmětem.</p>
+      <div class="mail-grid">{services.map(s => <a href={inquiry(s.name)}><Icon name={s.icon} size={25} />{s.name}<Icon name="upRight" size={18} /></a>)}</div>
+    </div>
+  </section>
+  <Faq items={questions} />
+</Layout>

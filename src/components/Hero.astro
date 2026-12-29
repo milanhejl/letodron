@@ -1,0 +1,29 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { slides } from '../content';
+---
+<section class="hero" aria-labelledby="titulek">
+  <div class="backdrop">
+    <Photo {...slides[0]} type="hero" />
+    {slides.slice(1).map(slide => <template><Photo {...slide} type="hero" /></template>)}
+  </div>
+  <div class="wrap hero-inner">
+    <div class="intro">
+      <div class="eyebrow"><Icon name="pin" size={18} /> Letovice a okolí</div>
+      <h1 id="titulek">Letecké záběry,<br />inspekce a mapování<span>.</span></h1>
+      <p>Fotím a natáčím dronem pro obce, firmy i&nbsp;soukromé zákazníky. Z&nbsp;Letovic za vámi přijedu i&nbsp;dál.</p>
+      <div class="actions">
+        <a class="button primary" href="/kontakt/">Nezávazně poptat <Icon name="upRight" /></a>
+        <a class="button ghost" href="/ukazky/"><Icon name="gallery" size={19} /> Ukázky práce</a>
+      </div>
+    </div>
+    <div class="controls" hidden role="group" aria-label="Úvodní fotografie">
+      <div class="counter" aria-hidden="true"><span>01</span><i></i>{String(slides.length).padStart(2, "0")}</div>
+      <span class="sr" aria-live="polite"></span>
+      <button class="round" aria-label="Předchozí snímek"><Icon name="prev" /></button>
+      <button class="round" aria-label="Další snímek"><Icon name="next" /></button>
+    </div>
+  </div>
+</section>
+<script src="../scripts/slides.ts"></script>

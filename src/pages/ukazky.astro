@@ -1,0 +1,35 @@
+---
+import Layout from '../components/Layout.astro';
+import Gallery from '../components/Gallery.astro';
+import Lightbox from '../components/Lightbox.astro';
+import Videos from '../components/Videos.astro';
+import Icon from '../components/Icon.astro';
+import { landscapes, architecture, inspections, photos } from '../content';
+---
+<Layout title="Ukázky práce – fotografie a videa z dronu | Letodron"
+  description="Prohlédněte si letecké fotografie krajiny, staveb a inspekční detaily konstrukcí. Podívejte se na videa z Letovic a Meziříčka od Milana Hejla." image={photos.fort}>
+  <div class="wrap page-intro">
+    <h1>Ukázky práce</h1>
+    <p class="lead">Od ranní mlhy nad poli až k jedinému prknu na lávce. Na snímcích ukazuji, jak se s výškou a úhlem záběru mění to, co uvidíte.</p>
+    <div class="jump"><a href="#krajina">Krajina a lidé</a><a href="#stavby">Stavby</a><a href="#inspekce">Inspekce</a><a href="#videa"><Icon name="youtube" size={20} />Videa</a></div>
+  </div>
+  <section class="wrap collection" id="krajina">
+    <h2>Krajina a lidé</h2>
+    <p class="copy">Z výšky vystoupí linie polí a cest. U společné fotky má smysl přiblížit se tak, aby vedle krajiny vynikla i skupina u kapličky.</p>
+    <Gallery items={landscapes} eager />
+    <a class="text-link" href="/sluzby/letecke-foto-video/">Letecké foto a video <Icon name="next" size={17} /></a>
+  </section>
+  <section class="wrap collection" id="stavby">
+    <h2>Opevnění zblízka</h2>
+    <p class="copy">První snímek zachycuje betonový objekt na kraji lesa. Na druhém je vidět tvar střílny v pancéřovém zvonu, který z celkového pohledu snadno přehlédnete.</p>
+    <Gallery items={architecture} />
+  </section>
+  <section class="wrap collection" id="inspekce">
+    <h2>Inspekce střechy a lávky</h2>
+    <p class="copy">Začínám pohledem na střechu. Potom se zaměřím na prostor pod krytinou, nosníky a pochozí lávku. Poslední dva snímky ukazují, jak lze zachytit stav jednotlivých prken.</p>
+    <Gallery items={inspections} />
+    <a class="text-link" href="/sluzby/inspekcni-lety/">Jak probíhá inspekce <Icon name="next" size={17} /></a>
+  </section>
+  <Lightbox />
+  <Videos />
+</Layout>

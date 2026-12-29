@@ -1,0 +1,24 @@
+---
+import { videos, contact } from '../content';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+---
+<section class="block wrap videos" id="videa">
+  <div class="eyebrow">Na YouTube</div>
+  <div class="section-title">
+    <h2>Letovicko v pohybu</h2>
+    <a class="button outline" href={contact.youtube}><Icon name="youtube" size={23} /> Celý kanál <Icon name="upRight" size={16} /></a>
+  </div>
+  <div class="film-grid">
+    {videos.map(video => <a href={'https://www.youtube.com/watch?v=' + video.id}>
+      <div class="film">
+        <Photo src={video.cover.src} alt="" type="about" />
+        <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10Z"/></svg></span>
+        <span class="duration">{video.length}</span>
+      </div>
+      <div class="film-title"><h3>{video.title}</h3><span>{video.date}</span></div>
+      <span class="sr">Přehrát na YouTube</span>
+    </a>)}
+  </div>
+  <p class="note">Náhledy tvoří ilustrační fotografie z mé galerie. Videa se otevřou na YouTube.</p>
+</section>

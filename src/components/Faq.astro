@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: readonly (readonly [string,string])[] }
+const { items } = Astro.props;
+---
+<section class="wrap block faq">
+  <div><div class="eyebrow">Před poptávkou</div><h2>Časté otázky</h2></div>
+  <div>
+    {items.map(([question, answer]) => <details>
+      <summary>{question}<Icon name="plus" /></summary>
+      <p>{answer}</p>
+    </details>)}
+  </div>
+</section>

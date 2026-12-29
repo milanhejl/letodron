@@ -1,0 +1,10 @@
+---
+import { steps } from '../content';
+---
+<section class="block wrap process" id="postup">
+  <div class="eyebrow">Spolupráce</div>
+  <h2>Jak to probíhá</h2>
+  <ol class="three">
+    {steps.map(([name, text], i) => <li><span aria-hidden="true">0{i+1}</span><h3>{name}</h3><p>{text}</p></li>)}
+  </ol>
+</section>

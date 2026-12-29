@@ -1,0 +1,39 @@
+---
+import Layout from '../components/Layout.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import { photos, contact } from '../content';
+---
+<Layout title="Milan Hejl – pilot dronu z Letovic | Letodron" image={photos.hills}
+  description="Za Letodronem stojím já, Milan Hejl. Poznejte můj přístup k létání, techniku DJI Mavic 3 a Phantom 4 i to, proč nabízím služby také menším obcím.">
+  <section class="wrap feature">
+    <div>
+      <div class="eyebrow">Za značkou Letodron</div>
+      <h1>Jsem Milan Hejl</h1>
+      <p class="lead">Přes den programuji CNC stroje. Ve volném čase beru do ruky ovladač dronu a dívám se na okolí Letovic z výšky.</p>
+      <p class="copy">Na obou činnostech mě baví přesnost. Při focení střechy mi záleží na tom, abyste na detailu viděli konkrétní místo a na širším záběru ho dokázali najít.</p>
+      <a class="button dark" href="/ukazky/">Prohlédnout ukázky <Icon name="next" size={18}/></a>
+    </div>
+    <Photo {...photos.hills} type="about" eager />
+  </section>
+  <section class="mist">
+    <div class="wrap split block">
+      <div><div class="eyebrow">Můj přístup</div><h2>Domluvíte se přímo se mnou</h2></div>
+      <div class="prose">
+        <p>Chci, aby si letecké snímky mohl dovolit i majitel rodinného domu, malá firma nebo obec. Když vám pro domluvu s pokrývačem stačí pár fotografií, naplánuji let právě pro ně.</p>
+        <p>Předem spolu projdeme, co má být na snímcích vidět, kolik bude práce stát a v jaké podobě vám ji předám. Záleží mi na férové domluvě od prvního telefonátu.</p>
+        <p>Nejčastěji létám v Letovicích a okolí. Máte pozemek nebo chystáte akci jinde? Po domluvě za vámi rád přijedu i dál.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block about">
+    <Photo {...photos.frame} type="about" />
+    <div>
+      <div class="eyebrow">Technika a příprava</div>
+      <h2>S čím létám</h2>
+      <p>Používám drony DJI Mavic 3 a DJI Phantom 4. Techniku i způsob snímání vybírám podle toho, jestli potřebujete plynulý pohyb ve videu, detail stavby nebo sérii snímků pro mapování.</p>
+      <p>Mám oprávnění pilota A2. Před každou zakázkou prověřím místo, okolní zástavbu, pohyb lidí a počasí. Když podmínky letu nepřejí, domluvím s vámi jiný postup nebo termín.</p>
+      <a class="text-link" href={contact.youtube}><Icon name="youtube" size={22} /> Můj kanál na YouTube <Icon name="upRight" size={16}/></a>
+    </div>
+  </section>
+</Layout>
