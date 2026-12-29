@@ -5,40 +5,101 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 
 const read = file => readFileSync(join('dist', file), 'utf8');
-const html = read('index.html');
 const files = readdirSync('dist/_astro');
+const origin = 'https://letodron.cz';
+const details = ['/sluzby/letecke-foto-video/', '/sluzby/inspekcni-lety/', '/sluzby/mapovani-3d-modely/'];
+const routes = ['/', '/sluzby/', ...details, '/ukazky/', '/o-mne/', '/kontakt/'];
+const pages = new Map(routes.map(path => [path, read(path + 'index.html')]));
 
-test('Česká stránka, vyhledávače a strukturovaná data', () => {
-  assert.match(html, /<html lang="cs">/);
-  assert.equal(html.match(/<h1\b/g)?.length, 1);
-  assert.ok(html.includes('<link rel="canonical" href="https://letodron.cz/">'));
-  assert.ok(!html.includes('noindex'));
-  const snippet = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s);
-  const items = JSON.parse(snippet[1])['@graph'];
-  assert.equal(items.filter(x => x['@type'] === 'Service').length, 3);
-  const provider = items.find(x => x['@type'] === 'LocalBusiness');
-  assert.ok(html.includes('mailto:' + provider.email + '"'));
-  assert.ok(html.includes('tel:' + provider.telephone + '"'));
-  assert.ok(existsSync(join('dist', new URL(provider.image).pathname)));
-  assert.match(read('robots.txt'), /Sitemap: https:\/\/letodron.cz\/sitemap.xml/);
-  assert.ok(read('sitemap.xml').includes('<loc>https://letodron.cz/</loc>'));
+test('Mapa webu obsahuje přesně osm veřejných adres', () => {
+  const urls = Array.from(read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
+  assert.deepEqual(urls.sort(), routes.map(path => origin + path).sort());
+  assert.ok(read('robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'));
   assert.ok(read('404.html').includes('noindex'));
-});
-
-test('Vnitřní odkazy a lokální soubory', () => {
-  for (const [, target] of html.matchAll(/href="\/?#([^"]+)"/g)) {
-    assert.ok(html.includes('id="' + target + '"'), target);
-  }
-  for (const path of html.match(/\/_astro\/[\w.-]+/g)) {
-    assert.ok(existsSync(join('dist', path)), path);
-  }
-  assert.doesNotMatch(html, /(?:src|srcset)="https?:/);
   assert.ok(!existsSync('dist/materials'));
   assert.match(read('_headers'), /immutable/);
 });
 
+test('Jedinečné titulky, nadpisy a popisy', () => {
+  for (const pattern of [/<title>(.+?)<\/title>/, /<h1\b[^>]*>(.+?)<\/h1>/, /<meta name="description" content="(.+?)"/]) {
+    const values = Array.from(pages.values(), html => html.match(pattern)[1]);
+    assert.equal(new Set(values).size, routes.length);
+  }
+});
+
+for (const [path, html] of pages) {
+  test(path + ' – metadata, kontakty a strukturovaná data', () => {
+    assert.match(html, /<html lang="cs">/);
+    assert.equal(html.match(/<h1\b/g)?.length, 1);
+    assert.ok(!html.includes('noindex'));
+    assert.ok(html.includes('rel="canonical" href="' + origin + path + '"'));
+    assert.ok(html.includes('property="og:url" content="' + origin + path + '"'));
+    const snippet = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s);
+    const items = JSON.parse(snippet[1])['@graph'];
+    const provider = items.find(x => x['@type'] === 'LocalBusiness');
+    assert.equal(provider.email, 'milan@letodron.cz');
+    assert.equal(provider.telephone, '+420724093456');
+    assert.ok(html.includes('mailto:' + provider.email + '"'));
+    assert.ok(html.includes('tel:' + provider.telephone + '"'));
+    assert.ok(existsSync(join('dist', new URL(provider.image).pathname)));
+    const offers = items.filter(x => x['@type'] === 'Service');
+    if (path === '/' || path === '/sluzby/') assert.equal(offers.length, 3);
+    if (details.includes(path)) {
+      assert.equal(offers.length, 1);
+      assert.equal(offers[0].url, origin + path);
+      assert.match(html, /mailto:milan@letodron.cz\?subject=/);
+    }
+    if (path !== '/') {
+      const crumbs = items.find(x => x['@type'] === 'BreadcrumbList').itemListElement;
+      assert.equal(crumbs.at(-1).item, origin + path);
+    }
+  });
+
+  test(path + ' – odkazy, obrázky a minifikace', () => {
+    for (const [, href] of html.matchAll(/href="([/#][^"]*)"/g)) {
+      const target = new URL(href, origin + path);
+      if (!target.pathname.endsWith('/')) {
+        assert.ok(existsSync(join('dist', target.pathname)), href);
+        continue;
+      }
+      assert.ok(pages.has(target.pathname), href);
+      if (target.hash) assert.ok(pages.get(target.pathname).includes('id="' + target.hash.slice(1) + '"'), href);
+    }
+    for (const file of html.match(/\/_astro\/[\w.-]+/g)) {
+      assert.ok(existsSync(join('dist', file)), file);
+    }
+    assert.doesNotMatch(html, /(?:src|srcset)="https?:/);
+    assert.ok(html.split('\n').length < 20);
+    const gallery = html.includes('data-caption=');
+    assert.equal(html.includes('Lightbox.astro_'), gallery);
+    assert.equal(html.includes('Hero.astro_'), path === '/');
+    if (path !== '/kontakt/') assert.ok(html.includes('fetchpriority="high"'));
+    for (const [picture] of html.matchAll(/<picture>.*?<\/picture>/gs)) {
+      assert.match(picture, /<source type="image\/avif" srcset="[^"]+\.avif \d+w, /);
+      assert.match(picture, /\.webp \d+w/);
+      assert.ok(picture.indexOf('image/avif') < picture.indexOf('.webp'));
+      assert.match(picture, /<img\b[^>]*\salt(?:="|\s|>)/);
+    }
+  });
+}
+
+test('Původní záložky, deset různých fotografií a obě videa', () => {
+  for (const id of ['uvod', 'sluzby', 'ukazky', 'o-mne', 'postup', 'kontakt']) {
+    assert.ok(pages.get('/').includes('id="' + id + '"'));
+  }
+  const portfolio = pages.get('/ukazky/');
+  const images = [...portfolio.matchAll(/<a href="\/_astro\/([^.]+)\.[^"]+\.webp" data-caption=/g)];
+  const names = readdirSync('src/assets').filter(n => n.endsWith('.webp')).map(n => n.slice(0,-5));
+  assert.equal(names.length, 10);
+  assert.deepEqual(images.map(m => m[1]).sort(), names.sort());
+  assert.equal([...portfolio.matchAll(/\.avif 1680w/g)].length, 10);
+  for (const id of ['dQMgEXfAmt0', 'OHsLodVpIvA']) {
+    assert.ok(portfolio.includes('https://www.youtube.com/watch?v=' + id));
+  }
+  assert.match(portfolio, /loading="lazy"/);
+});
+
 test('Minifikovaný výstup a obsahové hashe', () => {
-  assert.ok(html.split('\n').length < 20);
   for (const extension of ['css', 'js']) {
     const matches = files.filter(f => f.endsWith('.' + extension));
     assert.ok(matches.length);
@@ -49,7 +110,7 @@ test('Minifikovaný výstup a obsahové hashe', () => {
   }
 });
 
-test('Responzivní snímky bez EXIF, IPTC a XMP', async () => {
+test('Fotografie bez EXIF, IPTC a XMP', async () => {
   for (const format of ['avif', 'webp', 'jpeg']) {
     const photos = files.filter(f => f.endsWith('.' + format));
     assert.ok(photos.length >= 3);
@@ -57,24 +118,5 @@ test('Responzivní snímky bez EXIF, IPTC a XMP', async () => {
       const metadata = await sharp(join('dist/_astro', file)).metadata();
       assert.ok(!metadata.exif && !metadata.iptc && !metadata.xmp, file);
     }
-  }
-  assert.match(html, /fetchpriority="high"/);
-  assert.match(html, /loading="lazy"/);
-});
-
-test('Fotografie nabízejí AVIF, WebP a záložní JPEG, galerie používá více velikostí', () => {
-  const pictures = html.match(/<picture>.*?<\/picture>/gs) ?? [];
-  assert.ok(pictures.length > 0);
-  for (const picture of pictures) {
-    assert.match(picture, /<source type="image\/avif" srcset="[^"]+\.avif \d+w, /);
-    assert.match(picture, /<source type="image\/webp" srcset="[^"]+\.webp \d+w, /);
-    assert.match(picture, /<img src="[^"]+\.jpeg"/);
-    assert.ok(picture.indexOf('image/avif') < picture.indexOf('image/webp'));
-  }
-  const gallery = [...html.matchAll(/<a href="([^"]+\.webp)" data-srcset="([^"]+)"/g)];
-  assert.ok(gallery.length > 0);
-  for (const [, href, srcset] of gallery) {
-    assert.match(srcset, /\.webp 800w, .*\.webp 1280w, /);
-    assert.ok(srcset.endsWith(href + ' 1680w'));
   }
 });

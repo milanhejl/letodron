@@ -1,6 +1,6 @@
 # Letodron.cz
 
-Český jednostránkový web Milana Hejla. Astro vytváří čistě statické HTML, CSS, JavaScript a obrázky. Web nepotřebuje serverové funkce, API, databázi ani tajné klíče.
+Český web Milana Hejla má osm samostatných stránek a vlastní chybovou stránku 404. Astro vytváří čistě statické HTML, CSS, JavaScript a obrázky. Web nepotřebuje serverové funkce, API, databázi ani tajné klíče.
 
 ## Lokální spuštění
 
@@ -21,14 +21,41 @@ pnpm run preview
 
 První build může trvat déle kvůli převodu fotografií. Další sestavení využijí lokální mezipaměť. Obsah složky `dist` při každém buildu vznikne znovu. Prohlížení přes lokální HTTP server zajistí správné načtení cest od kořene webu. Náhled Astro neaplikuje pravidla Cloudflare ze souboru `_headers`.
 
-## Úpravy obsahu
+## Stránky a úpravy obsahu
 
-- V `src/content.ts` jsou kontakty, služby, kroky spolupráce, navigace a výběr fotografií. Z kontaktních údajů a služeb se sestavují také strukturovaná data.
-- V `src/pages/index.astro` upravíte nadpis, úvod, osobní představení a SEO texty. Změnu jména nebo působiště promítněte i do ručně psaných textů. Zkontrolujte také chybovou stránku v `src/pages/404.astro`.
-- Pro úpravu barev a rozložení slouží `src/styles/site.css`. Interakce obstarává `src/site.ts`. Písmo Manrope se načítá z vlastní domény, licenci obsahuje `public/manrope-license.txt`.
-- Náhradní fotografie uložte do `src/assets` jako WebP bez soukromých metadat, nejlépe v poměru 4:3. Pro úvod použijte šířku 2560 px, pro galerii alespoň 1680 px a pro sekci O mně 1280 px. Upravte i titulky a alternativní popisy v `src/content.ts`. Fotka v oddílu O mně je načtená přímo v šabloně. Úvodní přepínač má tři pozice. První snímek slouží i pro náhled odkazu.
-- Komponenta `src/components/Photo.astro` nabízí podle velikosti obrazovky různé šířky AVIF a WebP. JPEG slouží jako záloha a jako náhled při sdílení. Zvětšená galerie načítá WebP až po otevření snímku. Soukromé originály v `materials` nejsou součástí webu a pro build nejsou potřeba.
-- Kontaktní odkazy používají `tel:` a `mailto:`. Tlačítka u služeb předvyplní předmět e-mailu. YouTube se otevírá až po kliknutí na odkaz.
+| Adresa | Obsah |
+| --- | --- |
+| `/` | Úvod, výběr fotografií a postup spolupráce |
+| `/sluzby/` | Porovnání služeb, postup a tvorba ceny |
+| `/sluzby/letecke-foto-video/` | Fotografie, natáčení a ukázky videí |
+| `/sluzby/inspekcni-lety/` | Vizuální dokumentace od celku k detailu |
+| `/sluzby/mapovani-3d-modely/` | Ortofotomapa, fotogrammetrie a ilustrační schéma |
+| `/ukazky/` | Deset fotografií ve třech skupinách a dvě videa |
+| `/o-mne/` | Milan Hejl, oprávnění, technika a působiště |
+| `/kontakt/` | Telefon, e-mail, IČO, poptávky a časté otázky |
+
+- V `src/content.ts` jsou kontakty, služby, příklady využití, časté otázky ke službám, popisy fotografií, odkazy na videa a adresy stránek. Při změně kontaktů zkontrolujte také texty na stránce Kontakt a testy.
+- Samostatné stránky najdete v `src/pages`. Šablona `sluzby/[slug].astro` generuje z dat všechny tři detaily služeb. Vlastní ilustrace mapování je v `src/components/MapDiagram.astro`.
+- Sdílenou hlavičku, navigaci, patičku a metadata spravuje `src/components/Layout.astro`. Mapa webu se generuje v `src/pages/sitemap.xml.ts`. Po přidání stránky aktualizujte seznam adres a testy. Zachovejte původní kotvy na úvodu, aby fungovaly starší odkazy.
+- Pro úpravu vzhledu slouží `src/styles/site.css`. Soubor `src/site.ts` obsluhuje navigaci. Skripty galerie a úvodních snímků se načítají jen tam, kde se používají. Písmo Manrope se načítá z vlastní domény, licenci obsahuje `public/manrope-license.txt`.
+- Kontaktní odkazy používají `tel:` a `mailto:`. Tlačítka u služeb předvyplní předmět e-mailu. U videí změňte ID z YouTube, název, datum a délku. Ilustrační obálky jsou místní fotografie a přehrávání se otevře až na YouTube.
+
+## Fotografie a soukromí
+
+V `src/assets` jsou pouze pracovní kopie WebP bez soukromých metadat, nejlépe v poměru 4:3. Pro úvodní snímky použijte šířku 2560 px, pro ostatní fotografie v galerii alespoň 1680 px. V souboru `src/content.ts` zkontrolujte popisky, alternativní text a zařazení do skupin. Po změně počtu fotografií upravte také kontrolu v testech.
+
+| Zdroj v materials | Pracovní kopie |
+| --- | --- |
+| DJI_0160.JPG | ranni-mlha.webp |
+| DJI_0570.png | zimni-setkani.webp |
+| DJI_0825.JPG | kostel.webp |
+| DJI_0599.JPG a DJI_0596.JPG | opevneni.webp a strilna.webp |
+| DJI_0892.JPG a DJI_0893.JPG | konstrukce.webp a mechanismus.webp |
+| DJI_0911.JPG, DJI_0910.JPG a DJI_0913.JPG | inspekce.webp, lavka.webp a detail.webp |
+
+U zimního setkání ponechte zakryté obličeje podle upraveného PNG. Původní JPEG a pracovní soubor GIMP zachycují stejný výjev. Zdrojové soubory včetně českého zadání zůstávají mimo Git a pro sestavení nejsou potřeba.
+
+Komponenty Photo a Gallery vygenerují více velikostí AVIF a WebP. Velký snímek se načítá až po otevření galerie. Bez JavaScriptu otevře odkaz přímo WebP. JPEG slouží jako záloha v běžném obsahu a jako náhled při sdílení.
 
 ## Cloudflare Pages
 
@@ -45,7 +72,7 @@ Do Git repozitáře vložte zdrojový projekt včetně souborů začínajících
 
 Použijte automatickou instalaci závislostí Pages. Minifikaci HTML provádí Astro, minifikaci stylů a skriptů Vite. Pro spuštění kontrol přímo v Pages lze jako příkaz nastavit `pnpm run build && pnpm test`. Nasazujte jen obsah `dist`. Pro ruční Direct Upload je určen archiv `letodron-dist.zip`, který již obsahuje sestavené soubory v kořeni. Pro další automatické buildy použijte zdrojový projekt.
 
-Před přepnutím domény ověřte náhled na pages.dev. Pokud pro letodron.cz běží jiný projekt, nejprve zkontrolujte, kam je doména přiřazena. Produkční adresa pro kanonické odkazy, Open Graph, robots.txt a sitemap.xml je https://letodron.cz/. Při změně domény upravte také `astro.config.mjs`, `public/robots.txt`, `public/sitemap.xml` a testy.
+Před přepnutím domény ověřte náhled na pages.dev. Pokud pro letodron.cz běží jiný projekt, nejprve zkontrolujte, kam je doména přiřazena. Produkční adresa pro kanonické odkazy, Open Graph, robots.txt a sitemap.xml je https://letodron.cz/. Při změně domény upravte také `astro.config.mjs`, `public/robots.txt`, testy a případné textové odkazy.
 
 Pravidla v `public/_headers` nastavují bezpečnostní hlavičky, noindex pro doménu projektu pages.dev a roční cache pro soubory s obsahovým hashem. Po nasazení zkontrolujte adresu /, /robots.txt, /sitemap.xml a neexistující cestu s HTTP 404. Na vlastní doméně ověřte, že odpověď nemá noindex. Zkontrolujte také přímý odkaz na e-mail, zvlášť pokud je v Cloudflare zapnuté maskování e-mailových adres.
 
