@@ -3,33 +3,35 @@ import { getImage } from 'astro:assets';
 import type { PhotoItem } from '../content';
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
-interface Props { items: PhotoItem[]; eager?: boolean }
-const { items, eager = false } = Astro.props;
+interface Props { items: PhotoItem[]; eager?: boolean; wide?: boolean }
+const { items, eager = false, wide = false } = Astro.props;
 const sizes = '(max-width: 700px) 96vw, min(100vw - 170px, 106vh)';
 function thumbSizes(i: number) {
+  if (wide) return '(max-width: 700px) 90vw, (max-width: 1435px) 44vw, 600px';
   if (items.length === 2 || (items.length === 5 && i > 2)) {
     return '(max-width: 700px) 44vw, (max-width: 1435px) 43vw, 600px';
   }
   if (i === 0) return '(max-width: 700px) 90vw, (max-width: 1350px) 29vw, 395px';
 }
 const entries = await Promise.all(items.map(async item => {
-  const options = { src: item.src, width: 1680, widths: [800, 1280, 1680] };
+  const width = wide ? item.src.width : 1680;
+  const options = { src: item.src, width, widths: [800, 1280, width] };
   const [avif, webp] = await Promise.all([
     getImage({...options, format: 'avif', quality: 56}),
     getImage({...options, format: 'webp', quality: 80})
   ]);
-  return { item, avif, webp };
+  return { item, avif, webp, width };
 }));
 ---
-<div class:list={['gallery', { duo: items.length === 2, five: items.length === 5 }]}>
-  {entries.map(({item, avif, webp}, i) =>
+<div class:list={['gallery', { wide, duo: items.length === 2, five: items.length === 5 }]}>
+  {entries.map(({item, avif, webp, width}, i) =>
     <a href={webp.src} data-caption={item.title} aria-label={'Zvětšit fotografii – ' + item.title}>
       <Photo {...item} type="thumb" eager={eager && i === 0} sizes={thumbSizes(i)} />
       <span>{item.title}<Icon name="plus" size={22} /></span>
       <template>
         <picture>
           <source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} />
-          <img alt={item.alt} src={webp.src} srcset={webp.srcSet.attribute} sizes={sizes} width="1680" height={Math.round(1680 * item.src.height / item.src.width)} />
+          <img alt={item.alt} src={webp.src} srcset={webp.srcSet.attribute} sizes={sizes} width={width} height={Math.round(width * item.src.height / item.src.width)} />
         </picture>
       </template>
     </a>

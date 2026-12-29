@@ -2,6 +2,7 @@
 import { videos, contact } from '../content';
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
+const covers = import.meta.glob<ImageMetadata>('../assets/videos/*.jpg', { eager: true, import: 'default' });
 ---
 <section class="block wrap videos" id="videa">
   <div class="eyebrow">Na YouTube</div>
@@ -12,7 +13,7 @@ import Photo from './Photo.astro';
   <div class="film-grid">
     {videos.map(video => <a href={'https://www.youtube.com/watch?v=' + video.id}>
       <div class="film">
-        <Photo src={video.cover.src} alt="" type="about" />
+        <Photo src={covers[`../assets/videos/${video.id}.jpg`]} alt="" type="about" />
         <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10Z"/></svg></span>
         <span class="duration">{video.length}</span>
       </div>
@@ -20,5 +21,5 @@ import Photo from './Photo.astro';
       <span class="sr">Přehrát na YouTube</span>
     </a>)}
   </div>
-  <p class="note">Náhledy tvoří ilustrační fotografie z mé galerie. Videa se otevřou na YouTube.</p>
+  <p class="note">Videa se otevřou na YouTube.</p>
 </section>

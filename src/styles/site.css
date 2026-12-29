@@ -386,3 +386,20 @@ main p, h1, h2, h3 { text-wrap: pretty; }
   .feature-links { gap: 18px; }
   .related { gap: 16px; }
 }
+
+.gallery.wide { grid-template-columns: repeat(2, 1fr); }
+.gallery.wide a { aspect-ratio: auto; display: flex; flex-direction: column; background: #10211e; }
+.gallery.wide picture { aspect-ratio: 1.6; height: auto; }
+.gallery.wide img { object-fit: contain; }
+.gallery.wide a:hover picture { transform: none; }
+.gallery.wide span { position: static; background: var(--forest); padding: 15px 18px; flex: 1; }
+.gallery.wide a:hover span { background: #10392c; }
+.diagram-toggle { margin-top: 24px; color: var(--forest); }
+.diagram-toggle summary { gap: 12px; font-weight: 750; }
+.diagram-toggle[open] summary svg { transform: rotate(45deg); }
+.diagram-toggle .diagram { margin-top: 18px; }
+@media (max-width: 700px) {
+  .gallery.wide { grid-template-columns: 1fr; }
+  .gallery.wide a:first-child { grid-column: auto; aspect-ratio: auto; }
+  .gallery.wide span { font-size: .95rem; }
+}

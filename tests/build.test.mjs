@@ -83,16 +83,20 @@ for (const [path, html] of pages) {
   });
 }
 
-test('Původní záložky, deset různých fotografií a obě videa', () => {
+test('Původní záložky, čtrnáct různých ukázek a obě videa', () => {
   for (const id of ['uvod', 'sluzby', 'ukazky', 'o-mne', 'postup', 'kontakt']) {
     assert.ok(pages.get('/').includes('id="' + id + '"'));
   }
   const portfolio = pages.get('/ukazky/');
   const images = [...portfolio.matchAll(/<a href="\/_astro\/([^.]+)\.[^"]+\.webp" data-caption=/g)];
   const names = readdirSync('src/assets').filter(n => n.endsWith('.webp')).map(n => n.slice(0,-5));
-  assert.equal(names.length, 10);
+  assert.equal(names.length, 14);
   assert.deepEqual(images.map(m => m[1]).sort(), names.sort());
-  assert.equal([...portfolio.matchAll(/\.avif 1680w/g)].length, 10);
+  for (const name of ['model-pole', 'letecka-mapa', 'kontrola-vymery', 'mereni-webodm']) {
+    for (const path of ['/ukazky/', '/sluzby/mapovani-3d-modely/']) {
+      assert.ok(pages.get(path).includes('/_astro/' + name + '.'));
+    }
+  }
   for (const id of ['dQMgEXfAmt0', 'OHsLodVpIvA']) {
     assert.ok(portfolio.includes('https://www.youtube.com/watch?v=' + id));
   }
@@ -133,5 +137,14 @@ test('Přednačítání používá místní skript a krátkou cache HTML', () =>
   const headers = read('_headers');
   for (const route of ['/', '/*/']) {
     assert.ok(headers.includes('\n' + route + '\n  Cache-Control: public, max-age=60\n'));
+  }
+});
+
+test('Náhled každého videa odpovídá jeho ID na YouTube', () => {
+  assert.ok(pages.get('/ukazky/').includes('Kostel ve Vítochově'));
+  for (const path of ['/ukazky/', '/sluzby/letecke-foto-video/']) {
+    const cards = [...pages.get(path).matchAll(/<a href="https:\/\/www.youtube.com\/watch\?v=([\w-]+)"[^>]*>(.*?)<\/a>/gs)];
+    assert.equal(cards.length, 2);
+    for (const [, id, card] of cards) assert.ok(card.includes('/_astro/' + id + '.'), id);
   }
 });

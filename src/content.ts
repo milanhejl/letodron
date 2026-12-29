@@ -1,3 +1,7 @@
+import area from './assets/kontrola-vymery.webp';
+import model from './assets/model-pole.webp';
+import aerialMap from './assets/letecka-mapa.webp';
+import measurement from './assets/mereni-webodm.webp';
 import hills from './assets/ranni-mlha.webp';
 import church from './assets/kostel.webp';
 import winter from './assets/zimni-setkani.webp';
@@ -17,7 +21,7 @@ export const phoneLink = 'tel:' + contact.phone.replaceAll(' ', '');
 export const inquiry = (service: string) => 'mailto:' + contact.email + '?subject=' + encodeURIComponent('Poptávka – ' + service);
 export const photos = {
   hills: { src: hills, title: 'Ranní mlha', alt: 'Pruhy ranní mlhy mezi poli a vesnicí z výšky' },
-  church: { src: church, title: 'Kostel v krajině', alt: 'Kamenný kostel se zelenou střechou na kraji obce' },
+  church: { src: church, title: 'Kostel ve Vítochově', alt: 'Kamenný kostel se zelenou střechou ve Vítochově' },
   winter: { src: winter, title: 'Zimní setkání', alt: 'Pět lidí u bílé kapličky uprostřed zasněženého pole' },
   fort: { src: fort, title: 'Pohled na opevnění', alt: 'Betonový pěchotní srub s pancéřovým zvonem u lesa' },
   opening: { src: opening, title: 'Detail střílny', alt: 'Pohled zblízka do střílny v pancéřovém zvonu' },
@@ -28,13 +32,19 @@ export const photos = {
   detail: { src: detail, title: 'Detail poškození', alt: 'Poškozené dřevo a ocelové nosníky nad krytinou' },
 };
 export type PhotoItem = typeof photos.hills;
+export const mappingExamples = [
+  { src: aerialMap, title: 'Pozemek v letecké mapě', alt: 'Letecký snímek pole zasazený do mapy mezi les a křižovatku polních cest' },
+  { src: area, title: 'Kontrola výměry pole', alt: 'Vyznačená část pole s výměrou 2,8113 ha a obvodem 667,621 m ve WebODM' },
+  { src: model, title: '3D model pozemku', alt: 'Šikmý pohled na prostorový model pole s cestami a stromy na okraji' },
+  { src: measurement, title: 'Měření ve WebODM', alt: 'Barevné znázornění výšek s vyznačenou oblastí a výpočtem obvodu, plochy a objemu ve WebODM' },
+];
 export const slides = [photos.hills, photos.church, photos.roof];
 export const landscapes = [photos.hills, photos.church, photos.winter];
 export const architecture = [photos.fort, photos.opening];
 export const inspections = [photos.roof, photos.mechanism, photos.frame, photos.boards, photos.detail];
 export const videos = [
-  { title: 'Meziříčko', date: '18. dubna 2026', length: '4:12', id: 'dQMgEXfAmt0', cover: photos.church },
-  { title: 'Letovice', date: 'Září 2025', length: '2:54', id: 'OHsLodVpIvA', cover: photos.hills },
+  { title: 'Meziříčko', date: '18. dubna 2026', length: '4:12', id: 'dQMgEXfAmt0' },
+  { title: 'Letovice', date: 'Září 2025', length: '2:54', id: 'OHsLodVpIvA' },
 ];
 export const steps = [
   ['Ozvete se mi', 'Zavolejte nebo napište, co chcete zachytit, kde a v jakém termínu. Probereme možnosti a domluvíme cenu.'],
@@ -93,7 +103,7 @@ export const services = [
   },
   {
     slug: 'mapovani-3d-modely', icon: 'map', name: 'Mapování a 3D modely',
-    heading: 'Mapování a 3D modely', photo: photos.hills,
+    heading: 'Mapování a 3D modely', photo: mappingExamples[2],
     title: 'Mapování dronem, ortofotomapy a 3D modely | Letodron',
     description: 'Z překrývajících se leteckých snímků vytvořím jednoduchou ortofotomapu pozemku či areálu nebo základní 3D model objektu a terénu.',
     lead: 'Potřebujete ukázat, jak na sebe navazují cesty a budovy, nebo si stavbu prohlédnout ze stran? Podle účelu připravím plošný přehled nebo prostorový model.',
@@ -104,7 +114,7 @@ export const services = [
       ['Obecní a firemní areály', 'Pro poradu nebo plánování údržby připravím souvislý pohled na více budov, přístupové cesty a volné plochy.'],
       ['Objekty a terén', 'Záběry z více stran umožní sestavit základní 3D model. Uplatní se tam, kde chcete ukázat tvar stavby nebo členitost terénu.'],
     ],
-    example: 'Stejné místo ve dvou pohledech',
+    example: 'Jeden pozemek, čtyři výstupy',
     caption: 'Ortofotomapa spojuje snímky do jednoho pohledu shora s upravenou perspektivou. Pro 3D model přidám i šikmé záběry. Program hledá stejné body na více fotografiích a odhaduje jejich polohu v prostoru. Tomuto postupu se říká fotogrammetrie.',
     prepare: 'Do snímku mapy zakreslete přibližný obvod plochy. Napište, které objekty mají být vidět a jestli chcete výsledek vytisknout, ukázat na obrazovce nebo použít v konkrétním programu.',
     delivery: 'Podle zadání připravím digitální ortofotomapu nebo jednoduchý prostorový model. Formát souboru domluvíme předem podle toho, kde ho budete otevírat.',

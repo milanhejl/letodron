@@ -30,7 +30,7 @@ První build může trvat déle kvůli převodu fotografií. Další sestavení 
 | `/sluzby/letecke-foto-video/` | Fotografie, natáčení a ukázky videí |
 | `/sluzby/inspekcni-lety/` | Vizuální dokumentace od celku k detailu |
 | `/sluzby/mapovani-3d-modely/` | Ortofotomapa, fotogrammetrie a ilustrační schéma |
-| `/ukazky/` | Deset fotografií ve třech skupinách a dvě videa |
+| `/ukazky/` | Deset fotografií, čtyři ukázky fotogrammetrie a dvě videa |
 | `/o-mne/` | Milan Hejl, oprávnění, technika a působiště |
 | `/kontakt/` | Telefon, e-mail, IČO, poptávky a časté otázky |
 
@@ -38,7 +38,7 @@ První build může trvat déle kvůli převodu fotografií. Další sestavení 
 - Samostatné stránky najdete v `src/pages`. Šablona `sluzby/[slug].astro` generuje z dat všechny tři detaily služeb. Vlastní ilustrace mapování je v `src/components/MapDiagram.astro`.
 - Sdílenou hlavičku, navigaci, patičku a metadata spravuje `src/components/Layout.astro`. Mapa webu se generuje v `src/pages/sitemap.xml.ts`. Po přidání stránky aktualizujte seznam adres a testy. Zachovejte původní kotvy na úvodu, aby fungovaly starší odkazy.
 - Pro úpravu vzhledu slouží `src/styles/site.css`. Soubor `src/site.ts` obsluhuje navigaci. Skripty galerie a úvodních snímků se načítají jen tam, kde se používají. Písmo Manrope se načítá z vlastní domény, licenci obsahuje `public/manrope-license.txt`.
-- Kontaktní odkazy používají `tel:` a `mailto:`. Tlačítka u služeb předvyplní předmět e-mailu. U videí změňte ID z YouTube, název, datum a délku. Ilustrační obálky jsou místní fotografie a přehrávání se otevře až na YouTube.
+- Kontaktní odkazy používají `tel:` a `mailto:`. Tlačítka u služeb předvyplní předmět e-mailu. U videí změňte ID z YouTube, název, datum a délku. Náhled videa uložte do `src/assets/videos/` pod názvem `ID_VIDEA.jpg`. Podle stejného ID se sestaví odkaz na YouTube i cesta k náhledu.
 
 ## Přednačítání stránek
 
@@ -58,6 +58,10 @@ V `src/assets` jsou pouze pracovní kopie WebP bez soukromých metadat, nejlépe
 | DJI_0599.JPG a DJI_0596.JPG | opevneni.webp a strilna.webp |
 | DJI_0892.JPG a DJI_0893.JPG | konstrukce.webp a mechanismus.webp |
 | DJI_0911.JPG, DJI_0910.JPG a DJI_0913.JPG | inspekce.webp, lavka.webp a detail.webp |
+| Vložení do letecké mapy.png | letecka-mapa.webp |
+| Kontrola výměry2.png | kontrola-vymery.webp |
+| 3D model.png | model-pole.webp |
+| Vložený obrázek.png | mereni-webodm.webp |
 
 U zimního setkání ponechte zakryté obličeje podle upraveného PNG. Původní JPEG a pracovní soubor GIMP zachycují stejný výjev. Zdrojové soubory včetně českého zadání zůstávají mimo Git a pro sestavení nejsou potřeba.
 
