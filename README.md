@@ -40,6 +40,12 @@ První build může trvat déle kvůli převodu fotografií. Další sestavení 
 - Pro úpravu vzhledu slouží `src/styles/site.css`. Soubor `src/site.ts` obsluhuje navigaci. Skripty galerie a úvodních snímků se načítají jen tam, kde se používají. Písmo Manrope se načítá z vlastní domény, licenci obsahuje `public/manrope-license.txt`.
 - Kontaktní odkazy používají `tel:` a `mailto:`. Tlačítka u služeb předvyplní předmět e-mailu. U videí změňte ID z YouTube, název, datum a délku. Ilustrační obálky jsou místní fotografie a přehrávání se otevře až na YouTube.
 
+## Přednačítání stránek
+
+Lokálně zabalené rozšíření HTMX preload načte HTML jiné stránky webu po 100 ms nad odkazem. Platí pro zařízení podporující najetí ukazatelem, pokud prohlížeč nehlásí úsporu dat. Odkazy v rámci stránky, samotné fotografie, YouTube, telefon a e-mail se nepřednačítají. Prohlížeč dál otevírá stránky běžným způsobem i bez JavaScriptu.
+
+Cloudflare Pages nastaví pro úvod a adresy končící lomítkem platnost HTML na 60 sekund. Prohlížeč tak může při kliknutí použít přednačtený obsah. Po nasazení může návštěvník po tuto dobu vidět předchozí verzi stránky.
+
 ## Fotografie a soukromí
 
 V `src/assets` jsou pouze pracovní kopie WebP bez soukromých metadat, nejlépe v poměru 4:3. Pro úvodní snímky použijte šířku 2560 px, pro ostatní fotografie v galerii alespoň 1680 px. V souboru `src/content.ts` zkontrolujte popisky, alternativní text a zařazení do skupin. Po změně počtu fotografií upravte také kontrolu v testech.

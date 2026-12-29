@@ -15,6 +15,8 @@
   "dependencies": {
     "@fontsource-variable/manrope": "^6.0.0",
     "astro": "7.5.4",
+    "htmx-ext-preload": "^2.1.2",
+    "htmx.org": "^2.0.11",
     "sharp": "^0.35.6"
   }
 }

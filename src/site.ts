@@ -1,3 +1,8 @@
+const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+if (matchMedia('(any-hover: hover)').matches && !connection?.saveData) {
+  void import('./scripts/preload');
+}
+
 const menu = document.querySelector<HTMLElement>('#menu')!;
 const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
 const header = document.querySelector('header')!;

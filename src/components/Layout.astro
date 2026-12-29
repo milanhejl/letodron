@@ -55,6 +55,7 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={extended} as="font" type="font/woff2" crossorigin />
+    <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false,"allowScriptTags":false}' />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#164C3A" />
@@ -73,7 +74,7 @@ const schema = {
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
-  <body id="uvod">
+  <body id="uvod" hx-ext="preload">
     <a class="skip" href="#obsah">Přejít na obsah</a>
     <header>
       <div class="wrap bar">

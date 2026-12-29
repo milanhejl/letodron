@@ -120,3 +120,18 @@ test('Fotografie bez EXIF, IPTC a XMP', async () => {
     }
   }
 });
+
+test('Přednačítání používá místní skript a krátkou cache HTML', () => {
+  const bundle = files.find(file => /^preload\.[\w-]+\.js$/.test(file));
+  assert.ok(bundle);
+  assert.match(read('_astro/' + bundle), /HX-Preloaded/);
+  for (const html of pages.values()) {
+    assert.match(html, /<body [^>]*hx-ext="preload"/);
+    assert.ok(!html.includes(bundle), 'HTMX se má načíst až podle možností zařízení');
+    assert.doesNotMatch(html, /hx-boost=/);
+  }
+  const headers = read('_headers');
+  for (const route of ['/', '/*/']) {
+    assert.ok(headers.includes('\n' + route + '\n  Cache-Control: public, max-age=60\n'));
+  }
+});
