@@ -1,0 +1,181 @@
+---
+import { getImage } from 'astro:assets';
+import latin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import extended from '@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2?url';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { contact, navigation, services, steps, slides, gallery } from '../content';
+import about from '../assets/inspekce.jpg';
+import '../styles/site.css';
+
+const title = 'Letodron – Letecké fotografie, video a inspekce dronem | Letovice';
+const description = 'Letecké fotografie a video, inspekce střech, mapování a 3D modely v Letovicích a okolí. Milan Hejl nabízí služby dronem pro obce, firmy i jednotlivce.';
+const url = Astro.site!.href;
+const phone = contact.phone.replaceAll(' ', '');
+const og = await getImage({src: slides[0].src, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 84});
+const large = await Promise.all(gallery.map(photo => getImage({src: photo.src, width: 1680, format: 'webp', quality: 85})));
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'LocalBusiness', '@id': url + '#letodron', name: 'Letodron', url,
+      description, image: new URL(og.src, url).href, telephone: phone, email: contact.email,
+      identifier: { '@type': 'PropertyValue', propertyID: 'IČO', value: contact.ico },
+      founder: { '@type': 'Person', name: contact.name },
+      areaServed: { '@type': 'City', name: 'Letovice' }, sameAs: [contact.youtube],
+    },
+    ...services.map(service => ({
+      '@type': 'Service', name: service.name, description: service.description,
+      provider: { '@id': url + '#letodron' }, areaServed: 'Letovice a okolí', url: url + '#sluzby'
+    }))
+  ]
+};
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={extended} as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#164C3A" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Letodron" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(og.src, url)} />
+    <meta property="og:image:alt" content={slides[0].alt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body id="uvod">
+    <a class="skip" href="#obsah">Přejít na obsah</a>
+    <header>
+      <div class="wrap bar">
+        <Logo />
+        <nav id="menu" aria-label="Hlavní navigace">
+          {navigation.map(([id, name]) => <a href={'#' + id}>{name}</a>)}
+        </nav>
+        <a class="button dark" href="#kontakt"><Icon name="phone" size={17} /> Kontakt</a>
+        <button class="toggle" aria-controls="menu" aria-label="Menu" aria-expanded="false">
+          <Icon name="menu" size={24}/><Icon name="close" size={24}/>
+        </button>
+      </div>
+    </header>
+    <main id="obsah">
+      <section class="hero" aria-labelledby="titulek">
+        <div class="backdrop">
+          <Photo {...slides[0]} type="hero" />
+          {slides.slice(1).map(slide => <template><Photo {...slide} type="hero" /></template>)}
+        </div>
+        <div class="wrap hero-inner">
+          <div class="intro">
+            <div class="eyebrow"><Icon name="pin" size={18} /> Letovice a okolí</div>
+            <h1 id="titulek">Letecké záběry,<br />inspekce a mapování<span>.</span></h1>
+            <p>Fotím a natáčím dronem pro obce, firmy i&nbsp;soukromé zákazníky. Z&nbsp;Letovic za vámi přijedu i&nbsp;dál.</p>
+            <div class="actions">
+              <a class="button primary" href="#kontakt">Nezávazně poptat <Icon name="upRight" /></a>
+              <a class="button ghost" href="#ukazky"><Icon name="gallery" size={19} /> Ukázky práce</a>
+            </div>
+          </div>
+          <div class="controls" hidden role="group" aria-label="Úvodní fotografie">
+            <div class="counter" aria-hidden="true"><span>01</span><i></i>{String(slides.length).padStart(2, "0")}</div>
+            <span class="sr" aria-live="polite"></span>
+            <button class="round" aria-label="Předchozí snímek"><Icon name="prev" /></button>
+            <button class="round" aria-label="Další snímek"><Icon name="next" /></button>
+          </div>
+        </div>
+      </section>
+      <section class="block wrap" id="sluzby">
+        <div class="eyebrow">Služby</div>
+        <h2>Co pro vás mohu udělat</h2>
+        <div class="three">
+          {services.map((service) =>
+            <article>
+              <div class="service-icon"><Icon name={service.icon} size={29} /></div>
+              <h3>{service.name}</h3>
+              <p>{service.description}</p>
+              <a href={'mailto:' + contact.email + '?subject=' + encodeURIComponent('Poptávka – ' + service.name)} aria-label={'Poptat službu e-mailem – ' + service.name}>Poptat službu <Icon name="upRight" size={16} /></a>
+            </article>
+          )}
+        </div>
+      </section>
+      <section class="block mist" id="ukazky">
+        <div class="wrap">
+          <div class="eyebrow">Ukázky práce</div>
+          <div class="section-title">
+            <h2>Co vidí dron</h2>
+            <a class="button outline" href={contact.youtube}><Icon name="youtube" size={23} /> Videa na YouTube <Icon name="upRight" size={16} /></a>
+          </div>
+          <div class="gallery">
+            {gallery.map((item, index) =>
+              <a href={large[index].src} data-caption={item.title} aria-label={'Zvětšit fotografii – ' + item.title}>
+                <Photo {...item} type="thumb" />
+                <span>{item.title}<Icon name="plus" size={22} /></span>
+              </a>
+            )}
+          </div>
+        </div>
+        <dialog aria-label="Prohlížeč fotografií">
+          <button class="round close" aria-label="Zavřít galerii" autofocus><Icon name="close" /></button>
+          <figure>
+            <img alt="" width="1680" height="1260"/>
+            <figcaption aria-live="polite"></figcaption>
+          </figure>
+          <button class="round previous" aria-label="Předchozí fotografie"><Icon name="prev" /></button>
+          <button class="round next" aria-label="Další fotografie"><Icon name="next" /></button>
+        </dialog>
+      </section>
+      <section class="block wrap about" id="o-mne">
+        <Photo src={about} alt="Ocelové nosníky a pochozí lávka při inspekčním letu dronem" type="about" />
+        <div>
+          <div class="eyebrow">O mně</div>
+          <h2>Jsem Milan Hejl</h2>
+          <p>Pracuji jako programátor CNC a ve volném čase létám s&nbsp;dronem. Stejně jako u stroje si i za ovladačem dronu dávám záležet na každém detailu.</p>
+          <p>Chci, aby si kvalitní letecké záběry mohli dovolit i jednotlivci a menší obce. Létám hlavně v&nbsp;okolí Letovic, po domluvě za vámi rád přijedu i jinam.</p>
+          <ul>{['Oprávnění pilota A2', 'Drony DJI Mavic 3 a Phantom 4'].map(item => <li><Icon name="check" size={18} />{item}</li>)}</ul>
+        </div>
+      </section>
+      <section class="block wrap process" id="postup">
+        <div class="eyebrow">Spolupráce</div>
+        <h2>Jak to probíhá</h2>
+        <ol class="three">
+          {steps.map(([name, text], i) => <li><span aria-hidden="true">0{i+1}</span><h3>{name}</h3><p>{text}</p></li>)}
+        </ol>
+      </section>
+      <section class="block" id="kontakt">
+        <div class="wrap contact">
+          <div>
+            <div class="eyebrow">Kontakt</div>
+            <h2>Co pro vás mám zachytit?</h2>
+            <p>Ozvěte se mi s&nbsp;nezávaznou poptávkou. Cenu domluvíme individuálně podle místa a rozsahu zakázky.</p>
+          </div>
+          <div class="details">
+            <a href={'tel:' + phone}><Icon name="phone" size={24} />{contact.phone}</a>
+            <a href={'mailto:' + contact.email}><Icon name="mail" size={24} />{contact.email}</a>
+            <p>{contact.name} · IČO {contact.ico} · Letovice a okolí</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <Logo />
+      <nav aria-label="Navigace v patičce">
+        {navigation.map(([id, name]) => <a href={'#' + id}>{name}</a>)}
+        <a href="#kontakt">Kontakt</a>
+        <a href={contact.youtube}>YouTube <Icon name="upRight" size={15}/></a>
+      </nav>
+      <small>© {new Date().getFullYear()} Letodron</small>
+    </footer>
+    <script src="../site.ts"></script>
+  </body>
+</html>
