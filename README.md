@@ -26,8 +26,8 @@ První build může trvat déle kvůli převodu fotografií. Další sestavení 
 - V `src/content.ts` jsou kontakty, služby, kroky spolupráce, navigace a výběr fotografií. Z kontaktních údajů a služeb se sestavují také strukturovaná data.
 - V `src/pages/index.astro` upravíte nadpis, úvod, osobní představení a SEO texty. Změnu jména nebo působiště promítněte i do ručně psaných textů. Zkontrolujte také chybovou stránku v `src/pages/404.astro`.
 - Pro úpravu barev a rozložení slouží `src/styles/site.css`. Interakce obstarává `src/site.ts`. Písmo Manrope se načítá z vlastní domény, licenci obsahuje `public/manrope-license.txt`.
-- Náhradní fotografie uložte do `src/assets` jako JPEG bez soukromých metadat, nejlépe v poměru 4:3. Pro úvod použijte šířku 2560 px a pro galerii alespoň 1680 px. Upravte i titulky a alternativní popisy v `src/content.ts`. Fotka v oddílu O mně je načtená přímo v šabloně. Úvodní přepínač má tři pozice. První snímek slouží i pro náhled odkazu.
-- Komponenta `src/components/Photo.astro` připravuje varianty AVIF, WebP a JPEG. Velké fotografie pro zvětšení vznikají zvlášť. Soukromé originály v `materials` nejsou součástí webu a pro build nejsou potřeba.
+- Náhradní fotografie uložte do `src/assets` jako WebP bez soukromých metadat, nejlépe v poměru 4:3. Pro úvod použijte šířku 2560 px, pro galerii alespoň 1680 px a pro sekci O mně 1280 px. Upravte i titulky a alternativní popisy v `src/content.ts`. Fotka v oddílu O mně je načtená přímo v šabloně. Úvodní přepínač má tři pozice. První snímek slouží i pro náhled odkazu.
+- Komponenta `src/components/Photo.astro` nabízí podle velikosti obrazovky různé šířky AVIF a WebP. JPEG slouží jako záloha a jako náhled při sdílení. Zvětšená galerie načítá WebP až po otevření snímku. Soukromé originály v `materials` nejsou součástí webu a pro build nejsou potřeba.
 - Kontaktní odkazy používají `tel:` a `mailto:`. Tlačítka u služeb předvyplní předmět e-mailu. YouTube se otevírá až po kliknutí na odkaz.
 
 ## Cloudflare Pages

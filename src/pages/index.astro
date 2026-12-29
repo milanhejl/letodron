@@ -6,7 +6,7 @@ import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import { contact, navigation, services, steps, slides, gallery } from '../content';
-import about from '../assets/inspekce.jpg';
+import about from '../assets/inspekce.webp';
 import '../styles/site.css';
 
 const title = 'Letodron – Letecké fotografie, video a inspekce dronem | Letovice';
@@ -14,7 +14,9 @@ const description = 'Letecké fotografie a video, inspekce střech, mapování a
 const url = Astro.site!.href;
 const phone = contact.phone.replaceAll(' ', '');
 const og = await getImage({src: slides[0].src, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 84});
-const large = await Promise.all(gallery.map(photo => getImage({src: photo.src, width: 1680, format: 'webp', quality: 85})));
+const large = await Promise.all(gallery.map(photo => getImage({
+  src: photo.src, width: 1680, widths: [800, 1280, 1680], format: 'webp', quality: 80
+})));
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -118,7 +120,7 @@ const schema = {
           </div>
           <div class="gallery">
             {gallery.map((item, index) =>
-              <a href={large[index].src} data-caption={item.title} aria-label={'Zvětšit fotografii – ' + item.title}>
+              <a href={large[index].src} data-srcset={large[index].srcSet.attribute} data-caption={item.title} aria-label={'Zvětšit fotografii – ' + item.title}>
                 <Photo {...item} type="thumb" />
                 <span>{item.title}<Icon name="plus" size={22} /></span>
               </a>
@@ -128,7 +130,7 @@ const schema = {
         <dialog aria-label="Prohlížeč fotografií">
           <button class="round close" aria-label="Zavřít galerii" autofocus><Icon name="close" /></button>
           <figure>
-            <img alt="" width="1680" height="1260"/>
+            <img alt="" width="1680" height="1260" sizes="(max-width: 700px) 96vw, min(100vw - 170px, 106vh)" />
             <figcaption aria-live="polite"></figcaption>
           </figure>
           <button class="round previous" aria-label="Předchozí fotografie"><Icon name="prev" /></button>

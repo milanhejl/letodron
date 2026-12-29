@@ -61,3 +61,20 @@ test('Responzivní snímky bez EXIF, IPTC a XMP', async () => {
   assert.match(html, /fetchpriority="high"/);
   assert.match(html, /loading="lazy"/);
 });
+
+test('Fotografie nabízejí AVIF, WebP a záložní JPEG, galerie používá více velikostí', () => {
+  const pictures = html.match(/<picture>.*?<\/picture>/gs) ?? [];
+  assert.ok(pictures.length > 0);
+  for (const picture of pictures) {
+    assert.match(picture, /<source type="image\/avif" srcset="[^"]+\.avif \d+w, /);
+    assert.match(picture, /<source type="image\/webp" srcset="[^"]+\.webp \d+w, /);
+    assert.match(picture, /<img src="[^"]+\.jpeg"/);
+    assert.ok(picture.indexOf('image/avif') < picture.indexOf('image/webp'));
+  }
+  const gallery = [...html.matchAll(/<a href="([^"]+\.webp)" data-srcset="([^"]+)"/g)];
+  assert.ok(gallery.length > 0);
+  for (const [, href, srcset] of gallery) {
+    assert.match(srcset, /\.webp 800w, .*\.webp 1280w, /);
+    assert.ok(srcset.endsWith(href + ' 1680w'));
+  }
+});

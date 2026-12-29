@@ -11,17 +11,17 @@ const widths = hero ? [640, 960, 1280, 1600, 1920, 2560] : [400, 640, 800, 1280]
 const sizes = hero ? '100vw' : type === 'thumb'
   ? '(max-width: 700px) calc(44vw - 6px), (max-width: 1050px) calc(30vw - 8px), (max-width: 1435px) calc(28.34vw - 12px), 395px'
   : '(max-width: 830px) 90vw, (max-width: 1350px) 45vw, 570px';
-const formats = ['avif', 'webp', 'jpeg'] as const;
-const sources = await Promise.all(formats.map(async format => {
-  const versions = await Promise.all(widths.map(width => getImage({
-    src, format, width, quality: format === 'avif' ? (hero ? 56 : 47) : 79
-  })));
-  return { format, srcset: versions.map((v, i) => v.src + ' ' + widths[i] + 'w').join(', '), fallback: versions[2].src };
-}));
+const fallbackWidth = hero ? 1280 : 800;
+const [avif, webp, jpeg] = await Promise.all([
+  getImage({ src, widths, width: fallbackWidth, format: 'avif', quality: hero ? 50 : 47 }),
+  getImage({ src, widths, width: type === 'thumb' ? 1680 : fallbackWidth, format: 'webp', quality: 80 }),
+  getImage({ src, width: fallbackWidth, format: 'jpeg', quality: 78 }),
+]);
 ---
 <picture>
-  {sources.slice(0,2).map(s => <source type={'image/' + s.format} srcset={s.srcset} sizes={sizes} />)}
-  <img src={sources[2].fallback} srcset={sources[2].srcset} sizes={sizes}
+  <source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} />
+  <source type="image/webp" srcset={webp.srcSet.attribute} sizes={sizes} />
+  <img src={jpeg.src}
     width={src.width} height={src.height} alt={alt}
     loading={hero ? 'eager' : 'lazy'} decoding="async" fetchpriority={hero ? 'high' : 'auto'} />
 </picture>

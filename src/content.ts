@@ -1,10 +1,10 @@
-import hills from './assets/ranni-mlha.jpg';
-import church from './assets/kostel.jpg';
-import fort from './assets/opevneni.jpg';
-import opening from './assets/strilna.jpg';
-import roof from './assets/konstrukce.jpg';
-import boards from './assets/lavka.jpg';
-import detail from './assets/detail.jpg';
+import hills from './assets/ranni-mlha.webp';
+import church from './assets/kostel.webp';
+import fort from './assets/opevneni.webp';
+import opening from './assets/strilna.webp';
+import roof from './assets/konstrukce.webp';
+import boards from './assets/lavka.webp';
+import detail from './assets/detail.webp';
 
 export const contact = {
   name: 'Milan Hejl', email: 'milan@letodron.cz', ico: '64474534',

@@ -67,6 +67,7 @@ let current = 0;
 function show(index: number) {
   current = (index + links.length) % links.length;
   const item = links[current];
+  enlarged.srcset = item.dataset.srcset!;
   enlarged.src = item.href;
   enlarged.alt = item.querySelector('img')!.alt;
   caption.textContent = (current + 1) + ' / ' + links.length + '　' + item.dataset.caption;
